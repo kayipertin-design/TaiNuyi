@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+.page{
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.show{ display:flex; }
+
+input{
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
+  text-align:center;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff2e88;
+  color:white;
+  font-size:16px;
+  margin-top:10px;
+}
+
+#error{
+  color:pink;
+  margin-top:10px;
+  display:none;
+}
+
+img, video{
+  max-width:90%;
+  max-height:70vh;
+  object-fit:contain;
+}
+
+/* Romantic Slides */
+
+.slide{
+  position:absolute;
+  max-width:90%;
+  max-height:70vh;
+  opacity:0;
+  transform:scale(0.9);
+  transition:1.5s ease-in-out;
+  filter:brightness(0.85);
+}
+
+.active{
+  opacity:1;
+  transform:scale(1);
+  filter:brightness(1);
+}
+
+.romanticGlow{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle, rgba(255,0,150,0.2), transparent);
+  animation:pulse 4s infinite alternate;
+}
+
+@keyframes pulse{
+  from{opacity:0.3;}
+  to{opacity:0.7;}
+}
+
+#yesBtn{
+  transition:0.3s;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="song.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page show">
+  <h2>Enter our special date ❤️</h2>
+  <p>(The day our forever began… STARTS FROM A 😉)</p>
+
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="unlock()">Enter</button>
+
+  <div id="error">How could you forget something so special…? 🥺</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h2>Aww… you remembered 🥺❤️</h2>
+  <p>Some dates aren't just memories… they're the beginning of forever.</p>
+  <button onclick="showPage(3)">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h2>
+    Well… I already know your answer ❤️<br><br>
+    But since it’s Valentine’s Day…<br>
+    and my first ever website proposal 😌<br><br>
+    Let’s do this properly…
+OK TOH MISS NUYI, WILL YOU BE MY VALENTINE?
+  </h2>
+
+  <button id="yesBtn" onclick="yes()">YES 😍</button>
+  <button id="noBtn" onclick="growYes()">NO 😏</button>
+</div>
+
+<!-- PAGE 4 HEART -->
+<div id="page4" class="page">
+  <h1>❤️ ❤️ ❤️</h1>
+</div>
+
+<!-- PAGE 5 PHOTO1 -->
+<div id="page5" class="page">
+  <img src="photo1.jpeg">
+</div>
+
+<!-- PAGE 6 VIDEO -->
+<div id="page6" class="page">
+  <video id="vid" src="video.mp4" controls autoplay></video>
+  <p>Just us… walking through life hand in hand 💕</p>
+</div>
+
+<!-- PAGE 7 MESSAGE -->
+<div id="page7" class="page">
+  <h2>
+  I used to think I was complete…<br>
+  but now I know I’m only whole when I’m with you ❤️
+  </h2>
+</div>
+
+<!-- PAGE 8 SLIDESHOW -->
+<div id="page8" class="page">
+
+  <div class="romanticGlow"></div>
+
+  <img src="photo2.jpeg" class="slide active">
+  <img src="photo3.jpeg" class="slide">
+  <img src="photo4.jpeg" class="slide">
+  <img src="photo5.jpeg" class="slide">
+  <img src="photo6.jpeg" class="slide">
+  <img src="photo7.jpeg" class="slide">
+  <img src="photo8.jpeg" class="slide">
+  <img src="photo9.jpeg" class="slide">
+  <img src="photo10.jpeg" class="slide">
+  <img src="photo11.jpeg" class="slide">
+  <img src="photo12.jpeg" class="slide">
+  <img src="photo13.jpeg" class="slide">
+  <img src="photo14.jpeg" class="slide">
+  <img src="photo15.jpeg" class="slide">
+  <img src="photo16.jpeg" class="slide">
+  <img src="photo17.jpeg" class="slide">
+  <img src="photo18.jpeg" class="slide">
+  <img src="photo19.jpeg" class="slide">
+
+  <h2 id="loveText" style="position:absolute; bottom:40px; opacity:0;">
+    I love you forever Nuyi ❤️
+  </h2>
+
+</div>
+
+<script>
+
+const correctPassword = "21-12-21";
+let noCount = 0;
+
+function showPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
+  document.getElementById("page"+n).classList.add("show");
+}
+
+function unlock(){
+  let input = document.getElementById("pass").value.trim();
+  if(input === correctPassword){
+    document.getElementById("bgm").play();
+    showPage(2);
+    document.getElementById("error").style.display="none";
+  }else{
+    document.getElementById("error").style.display="block";
+  }
+}
+
+function growYes(){
+  noCount++;
+  let yes = document.getElementById("yesBtn");
+
+  yes.style.transform = "scale("+(1+noCount*0.5)+")";
+
+  const texts = ["NO 😏","Baby no 🥺","Come on 😭","Don't do this 😩","Please 😢"];
+  document.getElementById("noBtn").innerText = texts[noCount%texts.length];
+
+  if(noCount>5){
+    document.getElementById("noBtn").style.display="none";
+  }
+}
+
+function yes(){
+  showPage(4);
+  setTimeout(()=>showPage(5),2000);
+  setTimeout(()=>showPage(6),5000);
+
+  document.getElementById("vid").onended=function(){
+    showPage(7);
+    setTimeout(()=>showPage(8),4000);
+  }
+}
+
+let i=0;
+setInterval(()=>{
+  let slides=document.querySelectorAll(".slide");
+  slides.forEach(s=>s.classList.remove("active"));
+
+  i=(i+1)%slides.length;
+  slides[i].classList.add("active");
+
+  if(i==slides.length-1){
+    document.getElementById("loveText").style.opacity="1";
+  }
+
+},4000);
+
+</script>
+
+</body>
+</html>
